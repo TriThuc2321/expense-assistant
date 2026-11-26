@@ -15,12 +15,13 @@ import { dateLabel, formatVnd } from '@/lib/format';
 import { getDayTxAction } from './actions';
 
 type Loaded =
-  | { day: string; ok: true; txs: TxView[] }
-  | { day: string; ok: false };
+  | { openId: number; ok: true; txs: TxView[] }
+  | { openId: number; ok: false };
 
 export function DaySheet({
   day,
   isOpen,
+  openId,
   type,
   total,
   today,
@@ -28,6 +29,8 @@ export function DaySheet({
 }: {
   day: string | null;
   isOpen: boolean;
+  // Bumped on every tap so a reopened day never shows the previous open's list.
+  openId: number;
   type: TxType;
   total: number;
   today: string;
@@ -44,22 +47,18 @@ export function DaySheet({
       .then((res) => {
         if (stale) return;
         setLoaded(
-          res.ok ? { day, ok: true, txs: res.data } : { day, ok: false },
+          res.ok ? { openId, ok: true, txs: res.data } : { openId, ok: false },
         );
       })
       .catch(() => {
-        if (!stale) setLoaded({ day, ok: false });
+        if (!stale) setLoaded({ openId, ok: false });
       });
     return () => {
       stale = true;
     };
-  }, [day, isOpen, type, attempt]);
+  }, [day, isOpen, openId, type, attempt]);
 
-  const current = loaded && loaded.day === day ? loaded : null;
-  const close = () => {
-    setLoaded(null);
-    onClose();
-  };
+  const current = loaded && loaded.openId === openId ? loaded : null;
   const retry = () => {
     setLoaded(null);
     setAttempt((n) => n + 1);
@@ -91,7 +90,7 @@ export function DaySheet({
     body = (
       <div className="-mx-[18px] [&>button:first-child]:border-t-0">
         {current.txs.map((tx) => (
-          <TxRow key={tx.id} tx={tx} today={today} onOpen={close} />
+          <TxRow key={tx.id} tx={tx} today={today} onOpen={onClose} />
         ))}
       </div>
     );
@@ -101,7 +100,7 @@ export function DaySheet({
     <ResponsiveSheet
       isOpen={isOpen}
       onOpenChange={(open) => {
-        if (!open) close();
+        if (!open) onClose();
       }}
       title={
         day ? `${dateLabel(day, today, locale)} · ${formatVnd(total)}` : ''

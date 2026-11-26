@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { TrendPoint } from '@/lib/buckets';
 
-import { buildCalendar } from './calendar';
+import { buildCalendar, heatStyle } from './calendar';
 
 function month(
   ym: string,
@@ -81,5 +81,25 @@ describe('buildCalendar', () => {
     expect(grid.cells.some((c) => c.isToday || c.isFuture)).toBe(false);
     expect(grid.cells[2]).toMatchObject({ date: '2026-10-03', day: 3 });
     expect(grid.average).toBe(Math.round(5100 / 31));
+  });
+});
+
+describe('heatStyle', () => {
+  it('leaves level 0 unstyled', () => {
+    expect(heatStyle(0, 'out')).toEqual({});
+  });
+
+  it('tints with the per-theme heat token and keeps default text below level 4', () => {
+    expect(heatStyle(3, 'in')).toEqual({
+      background: 'color-mix(in oklch, var(--heat-in) 60%, transparent)',
+    });
+  });
+
+  it('switches to the type-specific text color only on the darkest step', () => {
+    expect(heatStyle(4, 'in')).toEqual({
+      background: 'color-mix(in oklch, var(--heat-in) 90%, transparent)',
+      color: 'var(--heat-in-text)',
+    });
+    expect(heatStyle(4, 'out').color).toBe('var(--heat-out-text)');
   });
 });

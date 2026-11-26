@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 import type { TrendPoint } from '@/lib/buckets';
 import type { TxType } from '@/lib/types';
 
@@ -56,4 +58,16 @@ export function buildCalendar(
     total,
     average: elapsed ? Math.round(total / elapsed) : 0,
   };
+}
+
+const MIX: Record<HeatLevel, number> = { 0: 0, 1: 15, 2: 35, 3: 60, 4: 90 };
+
+// Only the darkest step swaps text color; lighter steps read fine with the default text in both themes.
+export function heatStyle(level: HeatLevel, type: TxType): CSSProperties {
+  if (level === 0) return {};
+  const style: CSSProperties = {
+    background: `color-mix(in oklch, var(--heat-${type}) ${MIX[level]}%, transparent)`,
+  };
+  if (level === 4) style.color = `var(--heat-${type}-text)`;
+  return style;
 }

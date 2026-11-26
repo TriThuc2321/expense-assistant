@@ -1,7 +1,5 @@
 'use client';
 
-import type { CSSProperties } from 'react';
-
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -10,25 +8,10 @@ import type { TxType } from '@/lib/types';
 
 import { formatShortVnd, formatVnd } from '@/lib/format';
 
-import type { CalendarCell, HeatLevel } from './calendar';
+import type { CalendarCell } from './calendar';
 
-import { buildCalendar } from './calendar';
+import { buildCalendar, heatStyle } from './calendar';
 import { DaySheet } from './day-sheet';
-
-const FILL: Record<TxType, string> = {
-  out: 'var(--viz-1)',
-  in: 'var(--success-text)',
-};
-
-const MIX: Record<HeatLevel, number> = { 0: 0, 1: 15, 2: 35, 3: 60, 4: 90 };
-
-function heatStyle(level: HeatLevel, type: TxType): CSSProperties {
-  if (level === 0) return {};
-  return {
-    background: `color-mix(in oklch, ${FILL[type]} ${MIX[level]}%, transparent)`,
-    color: level >= 3 ? 'var(--text-on-accent)' : undefined,
-  };
-}
 
 export function SpendingCalendar({
   points,
@@ -45,6 +28,7 @@ export function SpendingCalendar({
   const weekdays = t.raw('weekdays') as string[];
   const [selected, setSelected] = useState<CalendarCell | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [openId, setOpenId] = useState(0);
 
   const label = (cell: CalendarCell) =>
     t(type === 'out' ? 'dayCellOut' : 'dayCellIn', {
@@ -94,10 +78,11 @@ export function SpendingCalendar({
             aria-label={label(cell)}
             onClick={() => {
               setSelected(cell);
+              setOpenId((n) => n + 1);
               setIsOpen(true);
             }}
             style={cell.isFuture ? undefined : heatStyle(cell.level, type)}
-            className={`border-subtle hover:border-strong flex min-h-11 flex-col justify-between rounded-md border px-1 py-0.5 text-left transition-colors disabled:cursor-default disabled:opacity-40 ${
+            className={`border-subtle flex min-h-11 flex-col justify-between rounded-md border px-1 py-0.5 text-left transition-colors enabled:hover:border-[var(--border-strong)] disabled:cursor-default disabled:opacity-40 ${
               cell.isToday ? 'outline-accent outline-2 -outline-offset-1' : ''
             }`}
           >
@@ -133,6 +118,7 @@ export function SpendingCalendar({
       <DaySheet
         day={selected?.date ?? null}
         isOpen={isOpen}
+        openId={openId}
         type={type}
         total={selected?.amount ?? 0}
         today={today}

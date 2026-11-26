@@ -84,6 +84,10 @@
   --viz-4: #ffa41b;
   --viz-5: #ff4f8b;
   --viz-6: #22c55e;
+  --heat-out: var(--viz-1);
+  --heat-out-text: var(--ink-0);
+  --heat-in: var(--success-solid);
+  --heat-in-text: var(--ink-900);
 }
 
 /* ---- Light theme (default) ---- */
@@ -184,6 +188,10 @@
   --danger-border: color-mix(in oklab, var(--red-500) 34%, var(--ink-900));
   --focus-ring: 0 0 0 3px color-mix(in oklab, var(--blue-400) 40%, transparent);
   --scrim: color-mix(in oklab, #000 62%, transparent);
+  --heat-out: #7b96ff;
+  --heat-out-text: var(--ink-900);
+  --heat-in: #5fd98c;
+  --heat-in-text: var(--ink-900);
 }
 
 /* ---- Accent fill: flat by default, Ocean gradient when <html data-gradient="on"> ---- */
