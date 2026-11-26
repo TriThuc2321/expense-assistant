@@ -206,6 +206,37 @@ describe('transactions', () => {
       await hasTransactionsBefore(u.id, '2026-10-01', { min: 999999 }),
     ).toBe(false);
   });
+
+  it('lists one day filtered by type, excluding deleted and other users', async () => {
+    const { u, out, inn } = await setup();
+    const other = await createTestUser();
+    await ensureDefaultCategories(other.id, LOCALE.VI);
+    const keep = await createTransaction(
+      u.id,
+      input(out.id, { date: '2026-11-21' }),
+    );
+    await createTransaction(
+      u.id,
+      input(inn.id, { type: 'in', date: '2026-11-21' }),
+    );
+    await createTransaction(u.id, input(out.id, { date: '2026-11-22' }));
+    const gone = await createTransaction(
+      u.id,
+      input(out.id, { date: '2026-11-21' }),
+    );
+    await softDeleteTransaction(u.id, gone.id);
+
+    const day = { from: '2026-11-21', to: '2026-11-21' };
+    const outs = await listTransactions(u.id, { ...day, type: 'out' });
+    expect(outs.map((t) => t.id)).toEqual([keep.id]);
+    expect(await listTransactions(u.id, { ...day, type: 'in' })).toHaveLength(
+      1,
+    );
+    expect(await listTransactions(u.id, day)).toHaveLength(2);
+    expect(await listTransactions(other.id, { ...day, type: 'out' })).toEqual(
+      [],
+    );
+  });
 });
 
 describe('zalo additions', () => {

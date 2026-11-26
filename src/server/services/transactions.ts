@@ -52,6 +52,7 @@ export type TxView = {
 };
 
 export type TxFilter = {
+  type?: TxType;
   from?: string;
   to?: string;
   categoryId?: string;
@@ -304,6 +305,7 @@ function filterConditions(
   ];
   if (filter.from) conds.push(gte(transactions.date, filter.from));
   if (filter.to) conds.push(lte(transactions.date, filter.to));
+  if (filter.type) conds.push(eq(transactions.type, filter.type));
   if (filter.categoryId) {
     conds.push(
       or(
