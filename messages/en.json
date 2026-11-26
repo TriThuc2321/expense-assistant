@@ -203,6 +203,20 @@
     "trendSummary": "Over time, peak {max}",
     "empty": "No transactions in {period}",
     "trendExpense": "Spending trend",
-    "trendIncome": "Income trend"
+    "trendIncome": "Income trend",
+    "calendarExpense": "Daily spending",
+    "calendarIncome": "Daily income",
+    "calendarTotalOut": "Total spent: {amount}",
+    "calendarTotalIn": "Total earned: {amount}",
+    "calendarAverage": "Avg/day: {amount}",
+    "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "legendLess": "less",
+    "legendMore": "more",
+    "dayCellOut": "{date}, spent {amount}",
+    "dayCellIn": "{date}, earned {amount}",
+    "dayEmptyOut": "No expenses on this day",
+    "dayEmptyIn": "No income on this day",
+    "dayError": "Couldn't load transactions",
+    "retry": "Try again"
   }
 }

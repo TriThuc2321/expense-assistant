@@ -46,4 +46,5 @@ next-env.d.ts
 # heroui-agents-md
 .heroui-docs/
 
-docs/design_handoff_so_chi.superpowers/
+docs/design_handoff_so_chi
+.superpowers/

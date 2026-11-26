@@ -4,6 +4,7 @@ import { CategoryBreakdown } from '@/features/analyze/category-breakdown';
 import { EmptyState } from '@/features/analyze/empty-state';
 import { PeriodNav, TypeToggle } from '@/features/analyze/period-nav';
 import { parseAnalyzeParams } from '@/features/analyze/search-params';
+import { SpendingCalendar } from '@/features/analyze/spending-calendar';
 import { SummaryCards } from '@/features/analyze/summary-cards';
 import { TrendChart } from '@/features/analyze/trend-chart';
 import { todayVn } from '@/lib/dates';
@@ -65,6 +66,13 @@ export default async function AnalyzePage(props: PageProps<'/analyze'>) {
               }
             />
           </div>
+          {view === 'month' ? (
+            <SpendingCalendar
+              points={points}
+              type={params.type}
+              today={today}
+            />
+          ) : null}
         </>
       )}
     </div>

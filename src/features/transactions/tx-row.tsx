@@ -11,7 +11,15 @@ import { Money } from '@/components/ui/money';
 import { useTxSheet } from '@/features/tx-sheet/tx-sheet-provider';
 import { dateLabel } from '@/lib/format';
 
-export function TxRow({ tx, today }: { tx: TxView; today: string }) {
+export function TxRow({
+  tx,
+  today,
+  onOpen,
+}: {
+  tx: TxView;
+  today: string;
+  onOpen?: () => void;
+}) {
   const locale = useLocale() as Locale;
   const t = useTranslations();
   const { openEdit } = useTxSheet();
@@ -24,7 +32,10 @@ export function TxRow({ tx, today }: { tx: TxView; today: string }) {
   return (
     <button
       type="button"
-      onClick={() => openEdit(tx.id)}
+      onClick={() => {
+        onOpen?.();
+        openEdit(tx.id);
+      }}
       className="hover:bg-hover border-subtle flex w-full items-center gap-3 border-t px-[18px] py-[11px] text-left transition-colors"
     >
       <CategoryTile icon={category.icon} color={category.color} />

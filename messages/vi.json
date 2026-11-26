@@ -203,6 +203,20 @@
     "trendSummary": "Biểu đồ theo thời gian, cao nhất {max}",
     "empty": "Chưa có giao dịch trong {period}",
     "trendExpense": "Xu hướng chi",
-    "trendIncome": "Xu hướng thu"
+    "trendIncome": "Xu hướng thu",
+    "calendarExpense": "Chi theo ngày",
+    "calendarIncome": "Thu theo ngày",
+    "calendarTotalOut": "Tổng chi: {amount}",
+    "calendarTotalIn": "Tổng thu: {amount}",
+    "calendarAverage": "TB/ngày: {amount}",
+    "weekdays": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+    "legendLess": "ít",
+    "legendMore": "nhiều",
+    "dayCellOut": "{date}, chi {amount}",
+    "dayCellIn": "{date}, thu {amount}",
+    "dayEmptyOut": "Không có khoản chi trong ngày này",
+    "dayEmptyIn": "Không có khoản thu trong ngày này",
+    "dayError": "Không tải được giao dịch",
+    "retry": "Thử lại"
   }
 }
